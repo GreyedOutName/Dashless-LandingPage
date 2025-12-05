@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Landing Page</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px;
+      min-height: 100vh;
+      background: #f8f9fa;
+    }
+    h1 {
+      color: #28a745;
+    }
+    p {
+      font-size: 18px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <h1>Payment Successful!</h1>
+  <p>Thank you for your payment. Returning to the app...</p>
+
+  <script>
+    // Fire event immediately when DOM is loaded
+    document.addEventListener('DOMContentLoaded', () => {
+      // Send success message to React Native WebView
+      window.ReactNativeWebView?.postMessage(JSON.stringify({
+        status: "success",
+        message: "Payment completed successfully!"
+      }));
+    });
+  </script>
+</body>
+</html>
